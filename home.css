@@ -24,3 +24,9 @@
   .btn-close { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: #ddd; color: #333; }
   .navbar { margin: 0; }
   .navbar-brand { font-weight: bold; }
+  html { scroll-behavior: smooth; }
+  .section-card { background: white; border-radius: 12px; margin-top: 24px; margin-bottom: 24px; padding: 24px; box-shadow: 0 1px 4px #ddd; }
+  .section-card h2 { color: #ff5722; }
+  .report-box { height: 100%; background: #fff3ef; border: 1px solid #ffd2c1; border-radius: 10px; padding: 16px; }
+  .report-box h3 { font-size: 18px; }
+  .page-section[hidden], #home[hidden] { display: none; }

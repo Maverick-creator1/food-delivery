@@ -9,7 +9,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
-    <header>🍔 COV3Bite - Order Food</header>
 
     <nav class="navbar navbar-expand-md navbar-dark bg-dark">
       <div class="container">
@@ -22,7 +21,7 @@
         <div class="collapse navbar-collapse" id="mainNavigation">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="home.html">Home</a>
+              <a class="nav-link active" aria-current="page" href="#home" data-page-link="home">Home</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="index.html">Order Food</a>
@@ -30,15 +29,136 @@
             <li class="nav-item">
               <a class="nav-link" href="index.html#cart">Cart</a>
             </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about" data-page-link="about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#report" data-page-link="report">Report</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#help" data-page-link="help">Help</a>
+            </li>
           </ul>
         </div>
       </div>
     </nav>
 
-    <main class="container text-center py-5">
-      <h1>Welcome to COV3Bite</h1>
-      <p class="lead">Choose your favourite meal and place an order.</p>
-      <a class="btn btn-warning" href="index.html">View Menu</a>
+    <main>
+      <section class="container text-center py-5" id="home">
+        <h1>Welcome to COV3Bite</h1>
+        <p class="lead">Choose your favourite meal, enter your delivery details, and place an order.</p>
+        <a class="btn btn-warning" href="index.html">View Menu</a>
+      </section>
+
+      <section class="container section-card page-section" id="about" hidden>
+        <h2>About COV3Bite</h2>
+        <p>
+          COV3Bite is a food ordering website that makes it easy to choose meals,
+          review a cart, and continue to payment. The menu includes local favourites
+          such as Jollof Rice, Poundedyam and Egusi, burgers, pizza, shawarma, and pepper soup.
+        </p>
+        <p>
+          Customers can pay by card or with a bank transfer to the account displayed
+          on the payment page before confirming their order.
+        </p>
+      </section>
+
+      <section class="container section-card page-section" id="report" hidden>
+        <h2>Order Report</h2>
+        <p>Use this report to check the information required for each COV3Bite order:</p>
+        <div class="row g-3 mt-2">
+          <div class="col-md-4">
+            <div class="report-box">
+              <h3>1. Menu</h3>
+              <p>Add meals to your cart and review the quantity and price.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="report-box">
+              <h3>2. Delivery</h3>
+              <p>Provide your name, phone number, and delivery address.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="report-box">
+              <h3>3. Payment</h3>
+              <p>Confirm your total and choose card or bank transfer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section-card page-section" id="help" hidden>
+        <h2>Help</h2>
+        <div class="accordion" id="helpAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                data-bs-target="#cartHelp" aria-expanded="true" aria-controls="cartHelp">
+                How do I place an order?
+              </button>
+            </h3>
+            <div id="cartHelp" class="accordion-collapse collapse show" data-bs-parent="#helpAccordion">
+              <div class="accordion-body">
+                Open <a href="index.html">Order Food</a>, add items to the cart,
+                fill in your delivery details, and select <strong>Place Order → Pay</strong>.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#paymentHelp" aria-expanded="false" aria-controls="paymentHelp">
+                Which payment methods are supported?
+              </button>
+            </h3>
+            <div id="paymentHelp" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+              <div class="accordion-body">
+                COV3Bite offers card payment and bank transfer. For transfers,
+                send the exact order amount to the OPay account shown on the payment page.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#cancelHelp" aria-expanded="false" aria-controls="cancelHelp">
+                How do I cancel an order?
+              </button>
+            </h3>
+            <div id="cancelHelp" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+              <div class="accordion-body">
+                Choose <strong>No, Cancel</strong> in the confirmation dialog or use
+                <strong>Back to Order</strong> on the payment page before payment is completed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+    <script>
+      const pageSections = document.querySelectorAll(".page-section");
+      const pageLinks = document.querySelectorAll("[data-page-link]");
+
+      function showPageSection() {
+        const selectedId = window.location.hash.slice(1) || "home";
+        const homeSection = document.getElementByById("home");
+
+        pageSections.forEach(section => {
+          section.hidden = section.id !== selectedId;
+        });
+        homeSection.hidden = selectedId !== "home";
+
+        pageLinks.forEach(link => {
+          const isActive = link.dataset.pageLink === selectedId;
+          link.classList.toggle("active", isActive);
+          if (isActive) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      }
+
+      window.addEventListener("hashchange", showPageSection);
+      showPageSection();
+    </script>
 </body>
 </html>
