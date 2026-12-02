@@ -13,3 +13,12 @@
   .pay-option { border: 2px solid #eee; padding: 12px; border-radius: 10px; margin: 8px 0; cursor: pointer; }
   .pay-option.active { border-color: #ff5722; background: #fff3ef; }
   .bank-box { background: #f9f9f9; padding: 12px; border-radius: 10px; border: 1px dashed #ff5722; margin-top: 10px; }
+  .dialog { width: min(90%, 420px); border: none; border-radius: 12px; padding: 0; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
+  .dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  .dialog-header, .dialog-footer { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; }
+  .dialog-header { border-bottom: 1px solid #eee; }
+  .dialog-footer { border-top: 1px solid #eee; gap: 10px; }
+  .dialog-footer button { flex: 1; }
+  .dialog-body { padding: 16px; }
+  .dialog-title { margin: 0; font-size: 20px; }
+  .btn-close { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: #ddd; color: #333; }

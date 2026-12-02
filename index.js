@@ -75,6 +75,31 @@ function selectPay(method) {
   document.getElementById("payBtn").innerText = method === 'card' ? "Pay Now" : "I Have Paid";
 }
 
+function openConfirmation() {
+  if (payMethod === 'card') {
+    const num = document.getElementById("cardNumber").value;
+    const exp = document.getElementById("cardExpiry").value;
+    const cvv = document.getElementById("cardCvv").value;
+    if (!num || !exp || !cvv) return alert("Please fill your card details");
+    if (num.replace(/\s/g, '').length < 16) return alert("Invalid card number");
+  }
+
+  const dialog = document.getElementById("exampleDialog");
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+}
+
+function closeConfirmation() {
+  const dialog = document.getElementById("exampleDialog");
+  if (typeof dialog.close === "function") dialog.close();
+  else dialog.removeAttribute("open");
+}
+
+function cancelConfirmation() {
+  closeConfirmation();
+  backToOrder();
+}
+
 // STEP 2: Pay
 function payNow() {
   if (payMethod === 'card') {
@@ -85,6 +110,7 @@ function payNow() {
     if (num.replace(/\s/g,'').length < 16) return alert("Invalid card number");
   }
 
+  closeConfirmation();
   const btn = document.getElementById("payBtn");
   btn.innerText = "Processing...";
   btn.disabled = true;
@@ -96,7 +122,7 @@ function payNow() {
     document.getElementById("payMsg").innerText = `✅ Payment Successful! Thanks ${name}, your order of ₦${getTotal()} is on the way to ${address}.`;
     cart = [];
     showCart();
-    btn.innerText = "Pay Now";
+    btn.innerText = payMethod === 'card' ? "Pay Now" : "I Have Paid";
     btn.disabled = false;
     setTimeout(() => {
       document.getElementById("payMsg").innerText = "";
