@@ -23,6 +23,7 @@
   .dialog-title { margin: 0; font-size: 20px; }
   .btn-close { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: #ddd; color: #333; }
   .navbar { margin: 0; }
+  .navbar.bg-orange { background-color: #ff5722; }
   .navbar-brand { font-weight: bold; }
   html { scroll-behavior: smooth; }
   .section-card { background: white; border-radius: 12px; margin-top: 24px; margin-bottom: 24px; padding: 24px; box-shadow: 0 1px 4px #ddd; }
